@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="neon">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PHONE LUXE — Premium Neon Smartphone Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Loading Screen -->
+  <div class="loader-screen" id="loaderScreen">
+    <div class="loader-phone">
+      <div class="loader-notch"></div>
+      <div class="loader-pulse"></div>
+    </div>
+    <div class="loader-brand">PHONE <span>LUXE</span></div>
+    <p class="loader-sub">INITIALIZING NEXT-GEN MOBILE VAULT...</p>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Top Announcement Ticker -->
+  <div class="top-ticker">
+    <span>⚡ NEXT-GEN FLAGSHIP DROP: iPHONE 17 SERIES, GALAXY S26 ULTRA &amp; XIAOMI 17 ULTRA</span>
+    <span class="ticker-sep">•</span>
+    <span>🛡️ INSURED EXPRESS COURIER &amp; OFFICIAL MANUFACTURER WARRANTY</span>
+    <span class="ticker-sep">•</span>
+    <span>💳 FRONTEND DEMO STORE — SIMULATED CHECKOUT &amp; LOCALSTORAGE</span>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="logo">
+        <span class="logo-icon">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+            <rect x="7" y="2" width="18" height="28" rx="4" stroke="#00E5FF" stroke-width="2" fill="rgba(0,229,255,0.08)"/>
+            <line x1="12" y1="6" x2="20" y2="6" stroke="#A855F7" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="16" cy="25" r="1.5" fill="#39FF14"/>
+          </svg>
+        </span>
+        <span class="logo-text">PHONE <span>LUXE</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#shop" class="nav-link">Shop</a>
+        <a href="#shop" class="nav-link" data-nav-brand="Apple">iPhone</a>
+        <a href="#shop" class="nav-link" data-nav-brand="Samsung">Samsung</a>
+        <a href="#shop" class="nav-link" data-nav-brand="Xiaomi">Xiaomi</a>
+        <a href="#accessories" class="nav-link">Accessories</a>
+        <a href="#brands" class="nav-link">Brands</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="searchToggleBtn" title="Search Smartphones & Accessories" aria-label="Search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+        </button>
+
+        <button class="icon-btn" id="themeToggleBtn" title="Toggle Neon / Gold Stealth Mode" aria-label="Theme Toggle">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+          </svg>
+        </button>
+
+        <button class="icon-btn" id="wishlistOpenBtn" title="Wishlist" aria-label="Wishlist">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+          </svg>
+          <span class="badge badge-purple" id="wishlistCount">0</span>
+        </button>
+
+        <button class="icon-btn" id="cartOpenBtn" title="Shopping Cart" aria-label="Shopping Cart">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+          <span class="badge badge-cyan" id="cartCount">0</span>
+        </button>
+
+        <button class="btn-auth" id="authOpenBtn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+          </svg>
+          <span id="authBtnLabel">Login / Register</span>
+        </button>
+
+        <button class="hamburger" id="mobileMenuBtn" aria-label="Open Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Expandable Search Bar -->
+    <div class="header-search-bar" id="headerSearchBar">
+      <div class="container search-bar-inner">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#00E5FF" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+        </svg>
+        <input type="text" id="headerSearchInput" placeholder="Search 36+ smartphones (iPhone 17 Pro Max, Galaxy S26 Ultra, Xiaomi 17 Ultra, Pixel 10 Pro...)" />
+        <button class="search-close-btn" id="searchCloseBtn">ESC / ✕</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer">
+    <div class="mobile-drawer-header">
+      <span class="logo-text">PHONE <span>LUXE</span></span>
+      <button class="close-drawer" id="closeMobileDrawer">✕</button>
+    </div>
+    <nav class="mobile-nav-list">
+      <a href="#home" class="mobile-link">Home</a>
+      <a href="#shop" class="mobile-link">Shop All (36+ Models)</a>
+      <a href="#shop" class="mobile-link" data-nav-brand="Apple">iPhone Lineup</a>
+      <a href="#shop" class="mobile-link" data-nav-brand="Samsung">Samsung Galaxy</a>
+      <a href="#shop" class="mobile-link" data-nav-brand="Xiaomi">Xiaomi Flagships</a>
+      <a href="#accessories" class="mobile-link">Accessories</a>
+      <a href="#brands" class="mobile-link">Brands</a>
+      <a href="#about" class="mobile-link">About</a>
+      <a href="#contact" class="mobile-link">Contact</a>
+    </nav>
+  </div>
+
+  <!-- HERO SECTION -->
+  <section class="hero" id="home">
+    <div class="hero-grid-bg"></div>
+    <div class="hero-glow-line line-top"></div>
+    <div class="hero-glow-line line-bottom"></div>
+    <div class="hero-orb orb-cyan"></div>
+    <div class="hero-orb orb-purple"></div>
+
+    <div class="container hero-layout">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="dot-green"></span> NEXT-GEN FLAGSHIP SHOWROOM
+        </div>
+        <h1 class="hero-title">
+          THE FUTURE IS IN <span class="gradient-text">YOUR HANDS.</span>
+        </h1>
+        <p class="hero-subtitle">
+          Discover the Next Generation of Smartphones. Explore flagship devices from Apple, Samsung, Xiaomi, Google Pixel, OnePlus, Nothing, Huawei, Honor, Vivo, and Oppo.
+        </p>
+        <div class="hero-cta">
+          <a href="#shop" class="btn-primary-neon">
+            <span>SHOP NOW</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+            </svg>
+          </a>
+          <a href="#collections" class="btn-secondary-neon">EXPLORE COLLECTION</a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-box">
+            <div class="stat-num"><span class="counter" data-target="36">0</span>+</div>
+            <div class="stat-label">Smartphones</div>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-box">
+            <div class="stat-num"><span class="counter" data-target="10">0</span>+</div>
+            <div class="stat-label">Accessory Lines</div>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-box">
+            <div class="stat-num"><span class="counter" data-target="10">0</span></div>
+            <div class="stat-label">Global Brands</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="phone-3d-stage" id="phone3dStage">
+          <div class="halo-ring ring-cyan"></div>
+          <div class="halo-ring ring-purple"></div>
+          <div class="phone-3d-frame" id="phone3dFrame">
+            <img
+              src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1000&q=85"
+              alt="Futuristic Flagship Smartphone"
+              class="hero-phone-img"
+              onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?auto=format&fit=crop&w=1000&q=85';"
+            />
+            <div class="floating-chip chip-top">
+              <span class="chip-tag cyan">PRO CAMERA &amp; AI</span>
+              <strong>Multi-Lens Flagship Optics</strong>
+            </div>
+            <div class="floating-chip chip-bottom">
+              <span class="chip-tag gold">ULTRA DISPLAY</span>
+              <strong>120Hz OLED &amp; Fast Charge</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOP BRANDS & CURATED COLLECTIONS HUB (13 Sections Hub) -->
+  <section class="brands-section" id="brands">
+    <div class="container">
+      <div class="section-head-row">
+        <div>
+          <span class="eyebrow">13. TOP BRANDS</span>
+          <h2 class="section-title">Featured Smartphone Brands</h2>
+        </div>
+        <button class="btn-outline-glow" id="resetTopBtn">All 36 Smartphones</button>
+      </div>
+
+      <div class="brands-strip" id="brandsStrip"></div>
+    </div>
+  </section>
+
+  <!-- COLLECTIONS & SPECIALIZED CATEGORIES -->
+  <section class="collections-section" id="collections">
+    <div class="container">
+      <div class="section-center">
+        <span class="eyebrow">CURATED COLLECTIONS &amp; CATEGORIES</span>
+        <h2 class="section-title">Explore Specialized Smartphone Vaults</h2>
+        <p class="section-sub">Filter the catalog by New Arrivals, Best Selling Phones, Trending Smartphones, iPhone, Samsung, Xiaomi, Gaming, Budget, Flagship, Foldable, or Special Offers.</p>
+      </div>
+
+      <div class="collection-pills" id="collectionPills">
+        <button class="c-pill active" data-collection="All">All Smartphones (36)</button>
+        <button class="c-pill" data-collection="New Arrivals">1. New Arrivals</button>
+        <button class="c-pill" data-collection="Best Selling">2. Best Selling Phones</button>
+        <button class="c-pill" data-collection="Trending">3. Trending Smartphones</button>
+        <button class="c-pill" data-collection="iPhone Collection">4. iPhone Collection</button>
+        <button class="c-pill" data-collection="Samsung Collection">5. Samsung Collection</button>
+        <button class="c-pill" data-collection="Xiaomi Collection">6. Xiaomi Collection</button>
+        <button class="c-pill" data-collection="Gaming Phones">7. Gaming Phones</button>
+        <button class="c-pill" data-collection="Budget Smartphones">8. Budget Smartphones</button>
+        <button class="c-pill" data-collection="Flagship Smartphones">9. Flagship Smartphones</button>
+        <button class="c-pill" data-collection="Foldable Phones">10. Foldable Phones</button>
+        <button class="c-pill" data-collection="Special Offers">12. Special Offers</button>
+      </div>
+
+      <div class="showcase-cards-grid">
+        <div class="showcase-tile" data-jump-col="iPhone Collection">
+          <img src="https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?auto=format&fit=crop&w=800&q=80" alt="iPhone Collection" />
+          <div class="tile-overlay">
+            <span class="badge-tag cyan">APPLE</span>
+            <h3>iPhone Collection</h3>
+            <p>iPhone 17 &amp; 16 Pro Max / Pro / Base</p>
+          </div>
+        </div>
+        <div class="showcase-tile" data-jump-col="Samsung Collection">
+          <img src="https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?auto=format&fit=crop&w=800&q=80" alt="Samsung Collection" />
+          <div class="tile-overlay">
+            <span class="badge-tag purple">SAMSUNG GALAXY</span>
+            <h3>Samsung Collection</h3>
+            <p>Galaxy S26 Ultra, S26+, Fold &amp; Flip</p>
+          </div>
+        </div>
+        <div class="showcase-tile" data-jump-col="Xiaomi Collection">
+          <img src="https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=800&q=80" alt="Xiaomi Collection" />
+          <div class="tile-overlay">
+            <span class="badge-tag green">XIAOMI &amp; POCO</span>
+            <h3>Xiaomi Collection</h3>
+            <p>Xiaomi 17 Ultra, 17 Pro, Redmi &amp; POCO</p>
+          </div>
+        </div>
+        <div class="showcase-tile" data-jump-col="Foldable Phones">
+          <img src="https://images.unsplash.com/photo-1585060544812-6b45742d762f?auto=format&fit=crop&w=800&q=80" alt="Foldable Phones" />
+          <div class="tile-overlay">
+            <span class="badge-tag gold">HINGE ENGINEERING</span>
+            <h3>Foldable Phones</h3>
+            <p>Galaxy Z Fold &amp; Galaxy Z Flip</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN SMARTPHONE CATALOG & MULTI-FACET FILTERS -->
+  <section class="shop-section" id="shop">
+    <div class="container">
+      <div class="filter-panel glass-card">
+        <div class="filter-search-row">
+          <div class="search-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00E5FF" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+            </svg>
+            <input type="text" id="catalogSearchInput" placeholder="Live search by model, brand, chipset, or camera..." />
+          </div>
+          <button class="btn-text-action" id="resetFiltersBtn">Reset All Filters ↺</button>
+        </div>
+
+        <div class="filter-grid">
+          <div class="f-group">
+            <label for="brandFilter">Brand</label>
+            <select id="brandFilter">
+              <option value="All">All Brands</option>
+              <option value="Apple">Apple</option>
+              <option value="Samsung">Samsung</option>
+              <option value="Xiaomi">Xiaomi</option>
+              <option value="Google">Google Pixel</option>
+              <option value="OnePlus">OnePlus</option>
+              <option value="Nothing">Nothing</option>
+              <option value="Huawei">Huawei</option>
+              <option value="Honor">Honor</option>
+              <option value="Vivo">Vivo</option>
+              <option value="Oppo">Oppo</option>
+            </select>
+          </div>
+
+          <div class="f-group">
+            <label for="categoryFilter">Category / Collection</label>
+            <select id="categoryFilter">
+              <option value="All">All Collections</option>
+              <option value="New Arrivals">New Arrivals</option>
+              <option value="Best Selling">Best Selling Phones</option>
+              <option value="Trending">Trending Smartphones</option>
+              <option value="iPhone Collection">iPhone Collection</option>
+              <option value="Samsung Collection">Samsung Collection</option>
+              <option value="Xiaomi Collection">Xiaomi Collection</option>
+              <option value="Gaming Phones">Gaming Phones</option>
+              <option value="Budget Smartphones">Budget Smartphones</option>
+              <option value="Flagship Smartphones">Flagship Smartphones</option>
+              <option value="Foldable Phones">Foldable Phones</option>
+              <option value="Special Offers">Special Offers</option>
+            </select>
+          </div>
+
+          <div class="f-group">
+            <label for="priceFilter">Price Range</label>
+            <select id="priceFilter">
+              <option value="All">All Prices</option>
+              <option value="0-500">Under $500</option>
+              <option value="500-900">$500 – $900</option>
+              <option value="900-1300">$900 – $1,300</option>
+              <option value="1300-5000">$1,300+</option>
+            </select>
+          </div>
+
+          <div class="f-group">
+            <label for="ramFilter">RAM</label>
+            <select id="ramFilter">
+              <option value="All">All RAM</option>
+              <option value="8GB">8GB RAM</option>
+              <option value="12GB">12GB RAM</option>
+              <option value="16GB">16GB RAM</option>
+            </select>
+          </div>
+
+          <div class="f-group">
+            <label for="storageFilter">Storage</label>
+            <select id="storageFilter">
+              <option value="All">All Storage</option>
+              <option value="128GB">128GB</option>
+              <option value="256GB">256GB</option>
+              <option value="512GB">512GB</option>
+              <option value="1TB">1TB</option>
+            </select>
+          </div>
+
+          <div class="f-group">
+            <label for="colorFilter">Color</label>
+            <select id="colorFilter">
+              <option value="All">All Colors</option>
+              <option value="Black">Black / Titanium</option>
+              <option value="Blue">Blue</option>
+              <option value="Silver">Silver / White</option>
+              <option value="Gold">Gold / Orange</option>
+              <option value="Purple">Purple / Green</option>
+            </select>
+          </div>
+
+          <div class="f-group">
+            <label for="ratingFilter">Min Rating</label>
+            <select id="ratingFilter">
+              <option value="0">All Ratings</option>
+              <option value="4.5">4.5 ★ &amp; up</option>
+              <option value="4.7">4.7 ★ &amp; up</option>
+              <option value="4.9">4.9 ★ &amp; up</option>
+            </select>
+          </div>
+
+          <div class="f-group">
+            <label for="sortFilter">Sort By</label>
+            <select id="sortFilter">
+              <option value="newest">Newest First</option>
+              <option value="popularity">Most Popular</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="discount-desc">Biggest Discount</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="catalog-meta">
+        <p id="catalogCountText">Showing <strong>36</strong> smartphones</p>
+      </div>
+
+      <div class="phones-grid" id="phonesGrid"></div>
+    </div>
+  </section>
+
+  <!-- 11. SMARTPHONE ACCESSORIES SECTION -->
+  <section class="accessories-section" id="accessories">
+    <div class="container">
+      <div class="section-head-row">
+        <div>
+          <span class="eyebrow">11. SMARTPHONE ACCESSORIES</span>
+          <h2 class="section-title">Audio, Power &amp; Protection Essentials</h2>
+        </div>
+        <p class="section-sub">AirPods, Wireless Earbuds, Smart Watches, Power Banks, Cases, Screen Protectors, Wireless &amp; Fast Chargers, USB-C Cables &amp; Headphones.</p>
+      </div>
+
+      <div class="accessories-grid" id="accessoriesGrid"></div>
+    </div>
+  </section>
+
+  <!-- ABOUT SECTION -->
+  <section class="about-section" id="about">
+    <div class="container about-grid">
+      <div class="about-media glass-card">
+        <img src="https://images.unsplash.com/photo-1556656793-08538906a9f8?auto=format&fit=crop&w=900&q=80" alt="PHONE LUXE Hardware Experience" />
+      </div>
+      <div class="about-copy">
+        <span class="eyebrow">ABOUT PHONE LUXE</span>
+        <h2 class="section-title">Precision Mobile Commerce Built for Enthusiasts</h2>
+        <p class="section-sub">
+          <strong>PHONE LUXE</strong> brings together flagship smartphones and essential accessories in a dark neon-accented storefront. Note: This interface operates as a frontend storefront demo with browser LocalStorage persistence and simulated checkout flows.
+        </p>
+        <div class="about-highlights">
+          <div class="highlight-item">
+            <span class="h-num cyan">01</span>
+            <div>
+              <h4>Curated Multi-Brand Catalog</h4>
+              <p>36 smartphone models spanning Apple, Samsung, Xiaomi, Google Pixel, OnePlus, Nothing, Huawei, Honor, Vivo, and Oppo.</p>
+            </div>
+          </div>
+          <div class="highlight-item">
+            <span class="h-num purple">02</span>
+            <div>
+              <h4>Interactive Spec &amp; Variant Selection</h4>
+              <p>Compare RAM, storage tiers, color finishes, camera specs, displays, processors, and battery capacities in the details modal.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 14. CUSTOMER REVIEWS -->
+  <section class="reviews-section">
+    <div class="container">
+      <div class="section-center">
+        <span class="eyebrow">14. CUSTOMER REVIEWS</span>
+        <h2 class="section-title">What Buyers Say</h2>
+      </div>
+      <div class="reviews-grid">
+        <article class="review-card glass-card">
+          <div class="stars">★★★★★</div>
+          <p>"Filtering by RAM, storage, and color made picking between Galaxy S26 Ultra and Xiaomi 17 Ultra super clear. The details modal lays out specs cleanly."</p>
+          <div class="reviewer-info">
+            <div class="rev-avatar cyan">DR</div>
+            <div>
+              <strong>David Rahmanov</strong>
+              <span>Tech Reviewer • Tashkent</span>
+            </div>
+          </div>
+        </article>
+        <article class="review-card glass-card">
+          <div class="stars">★★★★★</div>
+          <p>"Love having iPhone 17 Pro Max, Pixel 10 Pro, Nothing Phone, and accessories like MagSafe/USB-C chargers and earbuds all in one responsive layout."</p>
+          <div class="reviewer-info">
+            <div class="rev-avatar purple">SL</div>
+            <div>
+              <strong>Sophia Lindqvist</strong>
+              <span>Product Designer • Stockholm</span>
+            </div>
+          </div>
+        </article>
+        <article class="review-card glass-card">
+          <div class="stars">★★★★★</div>
+          <p>"The neon dark theme with gold highlights looks sharp on desktop and mobile, and the cart + wishlist state stays saved across reloads."</p>
+          <div class="reviewer-info">
+            <div class="rev-avatar gold">KN</div>
+            <div>
+              <strong>Kenji Nakamura</strong>
+              <span>Mobile Photographer • Osaka</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 15. FAQ & 17. CONTACT US -->
+  <section class="faq-contact-section" id="contact">
+    <div class="container faq-contact-grid">
+      <div class="faq-col">
+        <span class="eyebrow">15. FAQ</span>
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <div class="faq-list" id="faqList">
+          <div class="faq-item active">
+            <button class="faq-q">Is this a live payment store or a frontend demo? <span>+</span></button>
+            <div class="faq-a">PHONE LUXE is built with HTML5, CSS3, and Vanilla JavaScript as a frontend storefront experience. Cart, wishlist, theme, and demo sign-in state are stored in LocalStorage; real payments, order processing, and inventory require a backend/API.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q">How do I select different colors or storage options? <span>+</span></button>
+            <div class="faq-a">Click "Details" or "Quick View" on any smartphone card to open the Product Details Modal, where you can switch colors, storage tiers, and view full device specifications.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q">Are accessories included in the cart and search? <span>+</span></button>
+            <div class="faq-a">Yes. AirPods, Wireless Earbuds, Smart Watches, Power Banks, Cases, Screen Protectors, Wireless Chargers, Fast Chargers, USB-C Cables, and Headphones can all be added directly to your shopping cart.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q">Does the site work on Android, iPhone, tablets, and desktops? <span>+</span></button>
+            <div class="faq-a">Yes, CSS grid and flexible breakpoints adapt the header, filters, product cards, drawers, and modals across mobile, tablet, laptop, and desktop viewports.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-col glass-card">
+        <span class="eyebrow">17. CONTACT US</span>
+        <h3>Send a Message</h3>
+        <p>Have a question about a specific smartphone model or accessory? Reach out below.</p>
+        <form id="contactForm" class="form-stack">
+          <div class="form-two-col">
+            <input type="text" id="contactName" placeholder="Your Name" required />
+            <input type="email" id="contactEmail" placeholder="Your Email" required />
+          </div>
+          <input type="text" id="contactTopic" placeholder="Model or Topic (e.g., iPhone 17 Pro Max, Galaxy S26 Ultra)" required />
+          <textarea id="contactMsg" rows="4" placeholder="Write your message..." required></textarea>
+          <button type="submit" class="btn-primary-neon full-w">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 16. NEWSLETTER -->
+  <section class="newsletter-section">
+    <div class="container">
+      <div class="newsletter-box glass-card">
+        <div>
+          <span class="eyebrow">16. NEWSLETTER</span>
+          <h2>Get Alerts on New Drops &amp; Offers</h2>
+          <p>Subscribe for updates on flagship releases, special offers, and accessory launches.</p>
+        </div>
+        <form id="newsletterForm" class="newsletter-form" novalidate>
+          <input type="email" id="newsletterEmail" placeholder="Enter your email address..." required />
+          <button type="submit" class="btn-primary-neon">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 14. FOOTER -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="logo">
+          <span class="logo-text">PHONE <span>LUXE</span></span>
+        </a>
+        <p>Neon cyberpunk &amp; modern mobile storefront showcasing flagship smartphones and essential accessories.</p>
+        <div class="social-row">
+          <a href="#home" aria-label="Instagram">IG</a>
+          <a href="#home" aria-label="YouTube">YT</a>
+          <a href="#home" aria-label="X">X</a>
+          <a href="#home" aria-label="Telegram">TG</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Shop &amp; Brands</h4>
+        <ul>
+          <li><a href="#shop">Shop All Smartphones</a></li>
+          <li><a href="#accessories">Smartphone Accessories</a></li>
+          <li><a href="#brands">Top Brands</a></li>
+          <li><a href="#about">About Us</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Customer Support</h4>
+        <ul>
+          <li><a href="#contact">Contact Information</a></li>
+          <li><a href="#contact">Delivery Information</a></li>
+          <li><a href="#contact">Warranty &amp; Support</a></li>
+          <li><a href="#contact">FAQ</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Payment Methods &amp; Info</h4>
+        <div class="pay-tags">
+          <span>VISA</span><span>MASTERCARD</span><span>AMEX</span><span>APPLE PAY</span><span>GOOGLE PAY</span>
+        </div>
+        <p class="footer-contact-note">
+          support@phoneluxe.demo<br/>
+          +1 (800) 555-0194 • Showroom Hours: 09:00–21:00
+        </p>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© 2026 PHONE LUXE. All Rights Reserved.</p>
+      <p>HTML5 • CSS3 • Vanilla JavaScript (Frontend Demo)</p>
+    </div>
+  </footer>
+
+  <!-- Backdrop & Drawers -->
+  <div class="backdrop" id="backdrop"></div>
+
+  <aside class="drawer" id="cartDrawer">
+    <div class="drawer-header">
+      <h3>Shopping Cart (<span id="cartDrawerCount">0</span>)</h3>
+      <button class="close-drawer" id="closeCartDrawer">✕</button>
+    </div>
+    <div class="drawer-body" id="cartItemsList"></div>
+    <div class="drawer-footer">
+      <div class="summary-line">
+        <span>Savings (vs Old Price)</span>
+        <span class="green-val" id="cartDiscountAmount">$0</span>
+      </div>
+      <div class="summary-line total-line">
+        <span>Total Price</span>
+        <span id="cartTotalPrice">$0</span>
+      </div>
+      <button class="btn-primary-neon full-w" id="checkoutBtn">Checkout (Demo)</button>
+    </div>
+  </aside>
+
+  <aside class="drawer" id="wishlistDrawer">
+    <div class="drawer-header">
+      <h3>Wishlist (<span id="wishlistDrawerCount">0</span>)</h3>
+      <button class="close-drawer" id="closeWishlistDrawer">✕</button>
+    </div>
+    <div class="drawer-body" id="wishlistItemsList"></div>
+  </aside>
+
+  <!-- Product Details / Quick View Modal -->
+  <div class="modal-backdrop" id="productModal">
+    <div class="modal-box glass-card" id="productModalBody"></div>
+  </div>
+
+  <!-- Login / Register Modal -->
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal-box auth-box glass-card">
+      <button class="modal-close" id="closeAuthModal">✕</button>
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-tab="login">Login</button>
+        <button class="auth-tab" data-tab="register">Register</button>
+      </div>
+      <form id="authForm" class="form-stack">
+        <div id="authNameWrap" style="display:none;">
+          <input type="text" id="authName" placeholder="Full Name" />
+        </div>
+        <input type="email" id="authEmail" placeholder="Email Address" required />
+        <input type="password" id="authPassword" placeholder="Password" required />
+        <button type="submit" class="btn-primary-neon full-w" id="authSubmitBtn">Sign In (Demo)</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
